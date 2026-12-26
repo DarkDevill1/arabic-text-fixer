@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مصلّح النص العربي - arabic-text-fixer</title>
+  <meta name="description" content="Fix Arabic text that comes out of PDFs and old software reversed or with disconnected letters. Paste, fix, copy. Runs offline in the browser.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arabic Text Fixer">
+  <meta property="og:description" content="Repair Arabic text extracted from PDFs and legacy software: reversed order, disconnected letters, wrong digits.">
+  <meta property="og:image" content="screenshots/app-en.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name" data-i18n="appName">مصلّح النص العربي</span>
+    </div>
+    <button type="button" id="langBtn" class="ghost small">EN</button>
+  </header>
+
+  <main>
+    <p class="pitch" data-i18n="pitch">النص العربي اللي بيطلع من PDF أو من برنامج قديم بيطلع معكوس، أو بحروف متقطعة، أو بأرقام غريبة. الصقه هنا وارجع صح في ثانية.</p>
+
+    <div class="controls">
+      <div class="field">
+        <label for="order" data-i18n="orderLabel">الترتيب</label>
+        <select id="order">
+          <option value="auto" data-i18n="orderAuto">تلقائي</option>
+          <option value="on" data-i18n="orderOn">اعكسه</option>
+          <option value="off" data-i18n="orderOff">سيبه زي ما هو</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="digits" data-i18n="digitsLabel">الأرقام</label>
+        <select id="digits">
+          <option value="keep" data-i18n="digitsKeep">سيبها</option>
+          <option value="ascii" data-i18n="digitsAscii">إنجليزي 0-9</option>
+          <option value="arabic" data-i18n="digitsArabic">عربي ٠-٩</option>
+        </select>
+      </div>
+
+      <label class="check"><input type="checkbox" id="tatweel" checked> <span data-i18n="tatweelLabel">شيل التطويل ـ</span></label>
+      <label class="check"><input type="checkbox" id="diacritics"> <span data-i18n="diacriticsLabel">شيل التشكيل</span></label>
+
+      <div class="spacer"></div>
+
+      <button type="button" class="ghost" id="sampleBtn" data-i18n="sample">مثال</button>
+      <button type="button" class="ghost" id="clearBtn" data-i18n="clear">امسح</button>
+    </div>
+
+    <p class="status" id="status"></p>
+
+    <div class="panes">
+      <section class="pane">
+        <div class="pane-head">
+          <h2 data-i18n="inputLabel">النص المكسور</h2>
+          <span class="count" id="inputCount"></span>
+        </div>
+        <textarea id="input" dir="rtl" spellcheck="false" placeholder="الصق النص هنا"></textarea>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <h2 data-i18n="outputLabel">بعد الإصلاح</h2>
+          <div class="pane-actions">
+            <span class="count" id="outputCount"></span>
+            <button type="button" class="primary small" id="copyBtn" data-i18n="copy">انسخ</button>
+          </div>
+        </div>
+        <textarea id="output" dir="rtl" readonly spellcheck="false" placeholder="النتيجة تظهر هنا"></textarea>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span data-i18n="footer">كل حاجة بتحصل على جهازك. مفيش نص بيترفع لأي سيرفر.</span>
+  </footer>
+
+  <script src="assets/fix.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
